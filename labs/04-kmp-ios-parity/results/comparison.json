@@ -1,0 +1,32 @@
+[
+  {
+    "fixture": "daisy",
+    "top3": [
+      "daisy",
+      "dandelion",
+      "sunflowers"
+    ],
+    "android_max_abs_difference": 1.1887283324352182e-07,
+    "ios_max_abs_difference": 1.1887283324352182e-07
+  },
+  {
+    "fixture": "dandelion",
+    "top3": [
+      "dandelion",
+      "daisy",
+      "sunflowers"
+    ],
+    "android_max_abs_difference": 6.329706821461833e-07,
+    "ios_max_abs_difference": 6.110293178582249e-07
+  },
+  {
+    "fixture": "sunflowers",
+    "top3": [
+      "sunflowers",
+      "dandelion",
+      "daisy"
+    ],
+    "android_max_abs_difference": 3.145690917749633e-07,
+    "ios_max_abs_difference": 6.854309082537924e-07
+  }
+]

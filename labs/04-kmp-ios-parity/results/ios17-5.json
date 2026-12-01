@@ -1,0 +1,41 @@
+[
+  {
+    "fixture" : "daisy",
+    "scores" : [
+      0.9949072,
+      0.0029693758,
+      0.0021234048
+    ],
+    "top3" : [
+      "daisy",
+      "dandelion",
+      "sunflowers"
+    ]
+  },
+  {
+    "fixture" : "dandelion",
+    "scores" : [
+      0.061946828,
+      0.9324746,
+      0.005578597
+    ],
+    "top3" : [
+      "dandelion",
+      "daisy",
+      "sunflowers"
+    ]
+  },
+  {
+    "fixture" : "sunflowers",
+    "scores" : [
+      0.03348257,
+      0.035426237,
+      0.9310911
+    ],
+    "top3" : [
+      "sunflowers",
+      "dandelion",
+      "daisy"
+    ]
+  }
+]

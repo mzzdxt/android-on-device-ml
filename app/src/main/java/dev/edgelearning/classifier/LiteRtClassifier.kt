@@ -5,11 +5,12 @@ import android.graphics.Bitmap
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
+import dev.edgelearning.core.ClassificationEngine
+import dev.edgelearning.core.ImageClassifier
+import dev.edgelearning.core.Prediction
 
 private const val CHANNEL_MEAN = 127.5f
 private const val CHANNEL_STD = 127.5f
-
-data class Prediction(val classIndex: Int, val label: String, val score: Float)
 
 internal enum class ClassifierModel(val fileName: String, val labelsFile: String, val imageSize: Int) {
     IMAGENET("efficientnet_lite0.tflite", "labels.txt", 224),
@@ -19,21 +20,15 @@ internal enum class ClassifierModel(val fileName: String, val labelsFile: String
 internal class LiteRtClassifier(
     private val assets: AssetManager,
     private val config: ClassifierModel = ClassifierModel.IMAGENET,
-) {
+) : ClassificationEngine {
     fun classify(image: Bitmap): List<Prediction> {
-        val scores = scores(image.toModelRgb(config.imageSize).normalizeModelInput())
         val labels = assets.open(config.labelsFile).bufferedReader().use { it.readLines() }
-
-        check(scores.size == labels.size) { "类别分数和标签数量不一致。" }
-        check(scores.all { it.isFinite() }) { "模型返回了无效分数。" }
-
-        return scores.indices
-            .sortedByDescending { scores[it] }
-            .take(3)
-            .map { index -> Prediction(index, labels[index], scores[index]) }
+        return ImageClassifier(this, labels).classify(
+            image.toModelRgb(config.imageSize).normalizeModelInput(),
+        )
     }
 
-    internal fun scores(input: FloatArray): FloatArray {
+    override fun scores(input: FloatArray): FloatArray {
         require(input.size == config.imageSize * config.imageSize * 3)
         return Environment.create().use { environment ->
             CompiledModel.create(

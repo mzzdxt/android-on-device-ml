@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidEdgeLearning"
 include(":app")
+include(":classifier-core")

@@ -27,7 +27,9 @@ class PreprocessingProbe : Instrumentation() {
                 assets.open(config.labelsFile).bufferedReader().use { it.readLines() }.joinToString("\n") { label ->
                     val image = assets.open("flowers-$label.png").use { BitmapFactory.decodeStream(it) }
                     val predictions = classifier.classify(image)
-                    "$label: ${predictions.sortedBy { it.classIndex }.joinToString(",") { it.score.toString() }}"
+                    val scores = predictions.sortedBy { it.classIndex }.joinToString(",") { it.score.toString() }
+                    val ranking = predictions.joinToString(",") { it.label }
+                    "$label: $scores\nrank $label: $ranking"
                 }
             } else {
                 val rgb = assets.open("labrador.jpg").use { BitmapFactory.decodeStream(it) }

@@ -44,6 +44,7 @@ tasks.named("preBuild") {
 }
 
 dependencies {
+    implementation(project(":classifier-core"))
     implementation("androidx.activity:activity:1.13.0")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     implementation("com.google.ai.edge.litert:litert:2.3.0")

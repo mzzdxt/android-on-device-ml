@@ -13,3 +13,7 @@ Pixel 2 模拟器运行 Android 14（x86_64）。飞行模式下连续分类两�
 ## 三类花卉模型的训练和部署
 
 冻结 MobileNetV2 骨干后训练 3,843 个分类层参数。第 8 轮训练样本全对，验证集为 55/60，Keras 和 LiteRT 在独立测试集上同为 67/75。Android 14 模拟器的三个固定测试样本通过数值对照。后续跨平台实验沿用同一个训练产物和同一批固定输入。[实验 03 和实测数据](../labs/03-train-three-classes/README.md)
+
+## KMP 和 iOS 跨平台对照
+
+同一个 TensorFlow 推理入口分别导出 LiteRT 和 Core ML。Core ML 转换需要取出一个确定的推理函数，并在转换过程中持有 SavedModel 对象。Kotlin 负责标签和排序。Android 14 与 iOS 17.5 模拟器在三个固定样本上 Top‑3 一致，分别相对 Python 基线记录了最大分数偏差。[实验 04](../labs/04-kmp-ios-parity/README.md)
