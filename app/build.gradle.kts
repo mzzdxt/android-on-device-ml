@@ -24,7 +24,7 @@ android {
     }
 
     androidResources {
-        noCompress += "tflite"
+        noCompress += setOf("tflite", "mp4")
     }
 
     sourceSets["main"].assets.srcDir(labAssets)
@@ -51,6 +51,7 @@ dependencies {
     implementation("androidx.camera:camera-view:1.5.3")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     implementation("com.google.ai.edge.litert:litert:2.3.0")
+    implementation("com.google.mlkit:face-detection:16.1.7")
     constraints {
         implementation("androidx.fragment:fragment:1.6.2") {
             because("LiteRT transitively includes a Fragment version that predates Activity Result APIs")

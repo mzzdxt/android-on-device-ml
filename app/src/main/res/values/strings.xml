@@ -13,6 +13,16 @@
     <string name="camera_permission_required">实时分类需要相机权限。</string>
     <string name="camera_error">相机或推理启动失败。请查看 CameraLab 日志。</string>
     <string name="camera_frame_result">%1$s · %2$.1f ms</string>
+    <string name="open_face_mosaic">打开人脸打码预览</string>
+    <string name="mosaic_choose_video">选择本地视频</string>
+    <string name="mosaic_sample_photo">样本照片</string>
+    <string name="mosaic_sample_video">两秒样本视频</string>
+    <string name="mosaic_fine_sampling">每 125 ms 抽一帧（默认 500 ms）</string>
+    <string name="mosaic_next_frame">查看下一张抽样帧</string>
+    <string name="mosaic_prompt">选择一张照片或视频，预览检测后打码的抽样帧。</string>
+    <string name="mosaic_processing">正在检测人脸…</string>
+    <string name="mosaic_failed">读取或检测失败。请查看 FaceMosaicLab 日志。</string>
+    <string name="mosaic_result">%1$d ms · %2$d 个人脸框 · 第 %3$d / %4$d 帧</string>
     <string name="initial_status">点击运行分类，查看得分最高的三个类别。</string>
     <string name="running_status">正在运行 CPU 推理…</string>
     <string name="classification_failed">分类失败。请查看 Logcat 中的 EdgeClassifier 日志。</string>

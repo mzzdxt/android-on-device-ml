@@ -78,6 +78,10 @@ class MainActivity : ComponentActivity() {
             setText(R.string.open_camera)
             setOnClickListener { startActivity(Intent(this@MainActivity, CameraActivity::class.java)) }
         })
+        content.addView(Button(this).apply {
+            setText(R.string.open_face_mosaic)
+            setOnClickListener { startActivity(Intent(this@MainActivity, FaceMosaicActivity::class.java)) }
+        })
         resultsText = TextView(this).apply {
             setText(R.string.initial_status)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
