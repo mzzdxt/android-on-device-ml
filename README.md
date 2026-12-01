@@ -9,6 +9,7 @@
 | 03 | [训练集全对了，为什么我的花卉模型还是认错了八张？](articles/03-train-three-classes.md) | [训练三类花卉模型并部署到 Android](labs/03-train-three-classes/README.md) |
 | 04 | [同一个花卉模型跑到 iPhone，KMP 到底共享了什么？](articles/04-kmp-ios-parity.md) | [Android 与 iOS 的推理和排名对照](labs/04-kmp-ios-parity/README.md) |
 | 05 | [相机一直在拍，分类却跟不上，CameraX 会怎么处理？](articles/05-camera-backpressure.md) | [相机预览、背压和分段计时](labs/05-camera-backpressure/README.md) |
+| 06 | [模型小了 61%，推理就一定更快吗？](articles/06-int8-quantization.md) | [INT8 的体积、准确率和计时对照](labs/06-int8-quantization/README.md) |
 
 [学习路线和后续选题](docs/roadmap.md) · [学习日志](notes/learning-journal.md)
 

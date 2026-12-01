@@ -1,0 +1,71 @@
+{
+  "device": "sdk_gphone64_x86_64",
+  "sdk": 34,
+  "abi": "x86_64",
+  "emulator": true,
+  "backend": "LiteRT 2.3.0 CPU",
+  "models": {
+    "flowers.tflite": {
+      "warm_samples": 180,
+      "session_init_ms": [
+        224.414662,
+        40.903862,
+        36.350181
+      ],
+      "first_inference_ms": [
+        13.631137,
+        4.617789,
+        2.589698
+      ],
+      "thermal_start_end": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "warm_inference_ms": {
+        "median": 2.309525,
+        "p95": 3.694333
+      }
+    },
+    "flowers-int8.tflite": {
+      "warm_samples": 180,
+      "session_init_ms": [
+        50.051866,
+        36.669304,
+        40.337892
+      ],
+      "first_inference_ms": [
+        4.323001,
+        2.581114,
+        3.073434
+      ],
+      "thermal_start_end": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "warm_inference_ms": {
+        "median": 2.034237,
+        "p95": 3.296821
+      }
+    }
+  }
+}

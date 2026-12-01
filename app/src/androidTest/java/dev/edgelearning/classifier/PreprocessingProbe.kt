@@ -9,11 +9,13 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 class PreprocessingProbe : Instrumentation() {
-    private var flowers = false
+    private var mode: String? = null
+    private var allowEmulator = false
 
     override fun onCreate(arguments: Bundle?) {
         super.onCreate(arguments)
-        flowers = arguments?.getString("model") == "flowers"
+        mode = arguments?.getString("model")
+        allowEmulator = arguments?.getString("allow_emulator") == "true"
         start()
     }
 
@@ -21,7 +23,9 @@ class PreprocessingProbe : Instrumentation() {
         val result = Bundle()
         val code = try {
             val assets = targetContext.assets
-            val message = if (flowers) {
+            val message = if (mode == "benchmark") {
+                runQuantizationBenchmark(targetContext, allowEmulator).toString()
+            } else if (mode == "flowers") {
                 val config = ClassifierModel.FLOWERS
                 val classifier = LiteRtClassifier(assets, config)
                 assets.open(config.labelsFile).bufferedReader().use { it.readLines() }.joinToString("\n") { label ->

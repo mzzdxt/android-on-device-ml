@@ -16,6 +16,7 @@ private const val CHANNEL_STD = 127.5f
 internal enum class ClassifierModel(val fileName: String, val labelsFile: String, val imageSize: Int) {
     IMAGENET("efficientnet_lite0.tflite", "labels.txt", 224),
     FLOWERS("flowers.tflite", "flowers-labels.txt", 96),
+    FLOWERS_INT8("flowers-int8.tflite", "flowers-labels.txt", 96),
 }
 
 internal class LiteRtClassifier(
