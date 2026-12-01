@@ -1,0 +1,105 @@
+{
+  "machine": "x86_64",
+  "system": "26.7.3",
+  "classifier_model_bytes": 1607492,
+  "vlm_language_bytes": 175054528,
+  "vlm_visual_bytes": 103769856,
+  "prompts": {
+    "describe": "Describe what is visible in one short English sentence.",
+    "choose": "Which one is visible: daisy, dandelion, sunflower, or other? Answer with one word."
+  },
+  "cases": [
+    {
+      "fixture": "daisy",
+      "input_png_sha256": "a498a7d07f525d0fc81e4718ca848af734a7c0d99aa09f6648b8eb719fa43c84",
+      "classifier_scores": {
+        "daisy": 0.9949070811271667,
+        "dandelion": 0.0029693853575736284,
+        "sunflowers": 0.0021234226878732443
+      },
+      "classifier_top1": "daisy",
+      "classifier_warm_median_ms": 0.33174500003951835,
+      "vlm": {
+        "describe": {
+          "answer": "In this image, we can see flowers and plants.",
+          "process_total_ms": 2921.12605300008,
+          "stdout": "\n In this image, we can see flowers and plants.\n\n\n"
+        },
+        "choose": {
+          "answer": "Dandelion.",
+          "process_total_ms": 2925.622697000108,
+          "stdout": "\n Dandelion.\n\n\n"
+        }
+      }
+    },
+    {
+      "fixture": "dandelion",
+      "input_png_sha256": "bfb96598927c7332923c76f90333bfc00947672c052deca28bc8008342612750",
+      "classifier_scores": {
+        "daisy": 0.061946216970682144,
+        "dandelion": 0.9324751496315002,
+        "sunflowers": 0.0055786860175430775
+      },
+      "classifier_top1": "dandelion",
+      "classifier_warm_median_ms": 0.46361800013983157,
+      "vlm": {
+        "describe": {
+          "answer": "In the first image, there is a person standing in the middle of the image.",
+          "process_total_ms": 3060.3655210006764,
+          "stdout": "\n In the first image, there is a person standing in the middle of the image.\n\n\n"
+        },
+        "choose": {
+          "answer": "Dandelion.",
+          "process_total_ms": 2987.113219999628,
+          "stdout": "\n Dandelion.\n\n\n"
+        }
+      }
+    },
+    {
+      "fixture": "sunflowers",
+      "input_png_sha256": "402dee8df3e903f00568151c7cc3a840255e3990c92cb82348f0360cc781d640",
+      "classifier_scores": {
+        "daisy": 0.03348224610090256,
+        "dandelion": 0.035426005721092224,
+        "sunflowers": 0.9310917854309082
+      },
+      "classifier_top1": "sunflowers",
+      "classifier_warm_median_ms": 0.4617675003828481,
+      "vlm": {
+        "describe": {
+          "answer": "The image is a painting of a sunflower.",
+          "process_total_ms": 2973.4955750000154,
+          "stdout": "\n The image is a painting of a sunflower.\n\n\n"
+        },
+        "choose": {
+          "answer": "Sunflower.",
+          "process_total_ms": 3647.908709999683,
+          "stdout": "\n Sunflower.\n\n\n"
+        }
+      }
+    },
+    {
+      "fixture": "other",
+      "input_png_sha256": "526225c6ad902707bc5b0b78e6a1375bbabb1fb59da2a3907a96e3ebd7804c3d",
+      "classifier_scores": {
+        "daisy": 0.7079571485519409,
+        "dandelion": 0.1088554784655571,
+        "sunflowers": 0.18318741023540497
+      },
+      "classifier_top1": "daisy",
+      "classifier_warm_median_ms": 0.3724840003087593,
+      "vlm": {
+        "describe": {
+          "answer": "The dog is standing on the grass.",
+          "process_total_ms": 4297.246209999685,
+          "stdout": "\n The dog is standing on the grass.\n\n\n"
+        },
+        "choose": {
+          "answer": "Dandelion.",
+          "process_total_ms": 3671.7403289994763,
+          "stdout": "\n Dandelion.\n\n\n"
+        }
+      }
+    }
+  ]
+}
