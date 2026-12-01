@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
+import com.google.ai.edge.litert.TensorBuffer
 import dev.edgelearning.core.ClassificationEngine
 import dev.edgelearning.core.ImageClassifier
 import dev.edgelearning.core.Prediction
@@ -22,34 +23,59 @@ internal class LiteRtClassifier(
     private val config: ClassifierModel = ClassifierModel.IMAGENET,
 ) : ClassificationEngine {
     fun classify(image: Bitmap): List<Prediction> {
-        val labels = assets.open(config.labelsFile).bufferedReader().use { it.readLines() }
+        val labels = config.readLabels(assets)
         return ImageClassifier(this, labels).classify(
             image.toModelRgb(config.imageSize).normalizeModelInput(),
         )
     }
 
+    override fun scores(input: FloatArray): FloatArray =
+        LiteRtModelSession.open(assets, config).use { it.scores(input) }
+}
+
+internal fun ClassifierModel.readLabels(assets: AssetManager): List<String> =
+    assets.open(labelsFile).bufferedReader().use { it.readLines() }
+
+internal class LiteRtModelSession private constructor(
+    private val config: ClassifierModel,
+    private val environment: Environment,
+    private val model: CompiledModel,
+    private val inputs: List<TensorBuffer>,
+    private val outputs: List<TensorBuffer>,
+) : ClassificationEngine, AutoCloseable {
     override fun scores(input: FloatArray): FloatArray {
         require(input.size == config.imageSize * config.imageSize * 3)
-        return Environment.create().use { environment ->
-            CompiledModel.create(
-                assets,
-                config.fileName,
-                CompiledModel.Options(Accelerator.CPU),
-                environment,
-            ).use { model ->
-                val inputs = model.createInputBuffers()
-                try {
-                    val outputs = model.createOutputBuffers()
-                    try {
-                        inputs.single().writeFloat(input)
-                        model.run(inputs, outputs)
-                        outputs.single().readFloat()
-                    } finally {
-                        outputs.forEach { it.close() }
-                    }
-                } finally {
-                    inputs.forEach { it.close() }
-                }
+        inputs.single().writeFloat(input)
+        model.run(inputs, outputs)
+        return outputs.single().readFloat()
+    }
+
+    override fun close() {
+        outputs.forEach { it.close() }
+        inputs.forEach { it.close() }
+        model.close()
+        environment.close()
+    }
+
+    companion object {
+        fun open(assets: AssetManager, config: ClassifierModel): LiteRtModelSession {
+            val environment = Environment.create()
+            var model: CompiledModel? = null
+            var inputs: List<TensorBuffer> = emptyList()
+            try {
+                model = CompiledModel.create(
+                    assets,
+                    config.fileName,
+                    CompiledModel.Options(Accelerator.CPU),
+                    environment,
+                )
+                inputs = model.createInputBuffers()
+                return LiteRtModelSession(config, environment, model, inputs, model.createOutputBuffers())
+            } catch (error: Throwable) {
+                inputs.forEach { it.close() }
+                model?.close()
+                environment.close()
+                throw error
             }
         }
     }

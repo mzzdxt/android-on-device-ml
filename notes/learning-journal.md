@@ -17,3 +17,7 @@ Pixel 2 模拟器运行 Android 14（x86_64）。飞行模式下连续分类两�
 ## KMP 和 iOS 跨平台对照
 
 同一个 TensorFlow 推理入口分别导出 LiteRT 和 Core ML。Core ML 转换需要取出一个确定的推理函数，并在转换过程中持有 SavedModel 对象。Kotlin 负责标签和排序。Android 14 与 iOS 17.5 模拟器在三个固定样本上 Top‑3 一致，分别相对 Python 基线记录了最大分数偏差。[实验 04](../labs/04-kmp-ios-parity/README.md)
+
+## CameraX 的相机帧和结果更新
+
+软件相机输出的分析帧分辨率为 640 × 480，方向标记为 90 度。启用额外等待后，收到的分析帧间隔变大。该时间戳反映已分析帧的节奏；预览帧率和模型推理耗时需要分别测。[实验 05](../labs/05-camera-backpressure/README.md)

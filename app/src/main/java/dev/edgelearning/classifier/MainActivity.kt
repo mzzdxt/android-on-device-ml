@@ -1,5 +1,6 @@
 package dev.edgelearning.classifier
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -73,6 +74,10 @@ class MainActivity : ComponentActivity() {
                 content.addView(this)
             }
         }
+        content.addView(Button(this).apply {
+            setText(R.string.open_camera)
+            setOnClickListener { startActivity(Intent(this@MainActivity, CameraActivity::class.java)) }
+        })
         resultsText = TextView(this).apply {
             setText(R.string.initial_status)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)

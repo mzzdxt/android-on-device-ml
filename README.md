@@ -8,9 +8,10 @@
 | 02 | [把归一化写错后，模型反而更有把握了](articles/02-python-android-preprocessing.md) | [导出并比较两端的输入和输出](labs/02-preprocessing-parity/README.md) |
 | 03 | [训练集全对了，为什么我的花卉模型还是认错了八张？](articles/03-train-three-classes.md) | [训练三类花卉模型并部署到 Android](labs/03-train-three-classes/README.md) |
 | 04 | [同一个花卉模型跑到 iPhone，KMP 到底共享了什么？](articles/04-kmp-ios-parity.md) | [Android 与 iOS 的推理和排名对照](labs/04-kmp-ios-parity/README.md) |
+| 05 | [相机一直在拍，分类却跟不上，CameraX 会怎么处理？](articles/05-camera-backpressure.md) | [相机预览、背压和分段计时](labs/05-camera-backpressure/README.md) |
 
 [学习路线和后续选题](docs/roadmap.md) · [学习日志](notes/learning-journal.md)
 
 根目录是系列共用的 Android 工程。首次构建前，请按实验 01 的步骤准备模型。打开 Android Studio 时选择根目录。
 
-公众号排版时，把第 01 篇正文中的运行截图作为图片插入，保留图注和素材署名。截图原文件和复现入口由配套实验提供。
+公众号排版时，把正文中的运行截图作为图片插入，保留图注和素材署名。截图原文件和复现入口由配套实验提供。

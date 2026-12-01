@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "samples": 30,
+    "sizes": [
+      "640x480"
+    ],
+    "rotation_degrees": [
+      90
+    ],
+    "capture_interval_ms": {
+      "median": 355.0057,
+      "p95": 550.267982
+    },
+    "preprocess_ms": {
+      "median": 172.830207,
+      "p95": 246.723478
+    },
+    "inference_ms": {
+      "median": 113.219785,
+      "p95": 222.481238
+    },
+    "callback_to_ui_ms": {
+      "median": 392.294672,
+      "p95": 565.448224
+    }
+  },
+  "delay_120_ms": {
+    "samples": 30,
+    "sizes": [
+      "640x480"
+    ],
+    "rotation_degrees": [
+      90
+    ],
+    "capture_interval_ms": {
+      "median": 610.560171,
+      "p95": 769.374328
+    },
+    "preprocess_ms": {
+      "median": 282.4791635,
+      "p95": 380.479896
+    },
+    "inference_ms": {
+      "median": 173.409157,
+      "p95": 247.598724
+    },
+    "callback_to_ui_ms": {
+      "median": 634.6698954999999,
+      "p95": 825.026218
+    }
+  }
+}
