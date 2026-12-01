@@ -1,0 +1,120 @@
+{
+  "python_runtime": "tensorflow.lite.python.interpreter",
+  "first_android_rgb": [
+    155,
+    161,
+    95
+  ],
+  "first_android_input": [
+    0.21568627655506134,
+    0.26274511218070984,
+    -0.2549019753932953
+  ],
+  "android_top3": [
+    {
+      "index": 208,
+      "label": "Labrador retriever",
+      "score": 0.43051737546920776
+    },
+    {
+      "index": 211,
+      "label": "vizsla",
+      "score": 0.03097025491297245
+    },
+    {
+      "index": 207,
+      "label": "golden retriever",
+      "score": 0.030161451548337936
+    }
+  ],
+  "pillow_rgb_difference": {
+    "different_channels": 134863,
+    "channels": 150528
+  },
+  "cases": {
+    "same_rgb_correct_normalization": {
+      "input_max_abs_diff": 0.0,
+      "output_max_abs_diff": 4.172325134277344e-07,
+      "top3": [
+        {
+          "index": 208,
+          "label": "Labrador retriever",
+          "score": 0.4305177927017212
+        },
+        {
+          "index": 211,
+          "label": "vizsla",
+          "score": 0.030970240011811256
+        },
+        {
+          "index": 207,
+          "label": "golden retriever",
+          "score": 0.03016142174601555
+        }
+      ]
+    },
+    "same_rgb_wrong_0_to_1": {
+      "input_max_abs_diff": 1.0,
+      "output_max_abs_diff": 0.0325242280960083,
+      "top3": [
+        {
+          "index": 208,
+          "label": "Labrador retriever",
+          "score": 0.46304160356521606
+        },
+        {
+          "index": 211,
+          "label": "vizsla",
+          "score": 0.029589856043457985
+        },
+        {
+          "index": 207,
+          "label": "golden retriever",
+          "score": 0.022948818281292915
+        }
+      ]
+    },
+    "swapped_red_blue": {
+      "input_max_abs_diff": 0.8313726186752319,
+      "output_max_abs_diff": 0.35146546363830566,
+      "top3": [
+        {
+          "index": 178,
+          "label": "Weimaraner",
+          "score": 0.10347253829240799
+        },
+        {
+          "index": 208,
+          "label": "Labrador retriever",
+          "score": 0.0790518969297409
+        },
+        {
+          "index": 176,
+          "label": "Saluki",
+          "score": 0.07054149359464645
+        }
+      ]
+    },
+    "pillow_bilinear_from_jpeg": {
+      "input_max_abs_diff": 0.5254902243614197,
+      "output_max_abs_diff": 0.17651188373565674,
+      "top3": [
+        {
+          "index": 208,
+          "label": "Labrador retriever",
+          "score": 0.254005491733551
+        },
+        {
+          "index": 176,
+          "label": "Saluki",
+          "score": 0.1256403625011444
+        },
+        {
+          "index": 207,
+          "label": "golden retriever",
+          "score": 0.04073278233408928
+        }
+      ]
+    }
+  }
+}

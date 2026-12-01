@@ -1,8 +1,8 @@
 package dev.edgelearning.classifier
 
-import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.util.TypedValue
@@ -12,18 +12,27 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import java.text.NumberFormat
 import java.util.concurrent.Executors
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private val inferenceExecutor = Executors.newSingleThreadExecutor()
     private lateinit var classifyButton: Button
+    private lateinit var pickPhotoButton: Button
+    private lateinit var photoView: ImageView
+    private lateinit var photo: Bitmap
     private lateinit var resultsText: TextView
+    private var selectedUri: Uri? = null
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) loadPhoto(uri)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val image = assets.open("labrador.jpg").use { BitmapFactory.decodeStream(it) }
+        photo = assets.open("labrador.jpg").use { BitmapFactory.decodeStream(it) }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(20), dp(24), dp(24))
@@ -33,19 +42,25 @@ class MainActivity : Activity() {
             setText(R.string.app_name)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
         })
-        content.addView(ImageView(this).apply {
-            setImageBitmap(image)
+        photoView = ImageView(this).apply {
+            setImageBitmap(photo)
             contentDescription = getString(R.string.sample_image_description)
             adjustViewBounds = true
             maxHeight = dp(300)
             scaleType = ImageView.ScaleType.FIT_CENTER
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+        }
+        content.addView(photoView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             topMargin = dp(16)
         })
 
+        pickPhotoButton = Button(this).apply {
+            setText(R.string.pick_photo)
+            setOnClickListener { pickPhoto.launch("image/*") }
+        }
+        content.addView(pickPhotoButton)
         classifyButton = Button(this).apply {
             setText(R.string.run_classification)
-            setOnClickListener { classify(image) }
+            setOnClickListener { classify(photo) }
         }
         content.addView(classifyButton)
         resultsText = TextView(this).apply {
@@ -56,10 +71,43 @@ class MainActivity : Activity() {
         content.addView(resultsText)
 
         setContentView(ScrollView(this).apply { addView(content) })
+        savedInstanceState?.getString(SELECTED_URI)?.let { loadPhoto(Uri.parse(it)) }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(SELECTED_URI, selectedUri?.toString())
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun loadPhoto(uri: Uri) {
+        setControlsEnabled(false)
+        resultsText.setText(R.string.loading_photo)
+        inferenceExecutor.execute {
+            val decoded = try {
+                contentResolver.decodePhoto(uri)
+            } catch (error: Exception) {
+                Log.w(TAG, "Photo decode failed", error)
+                null
+            }
+            runOnUiThread {
+                if (!isDestroyed) {
+                    if (decoded == null) {
+                        resultsText.setText(R.string.photo_load_failed)
+                    } else {
+                        selectedUri = uri
+                        photo = decoded
+                        photoView.setImageBitmap(photo)
+                        photoView.contentDescription = getString(R.string.selected_photo_description)
+                        resultsText.setText(R.string.initial_status)
+                    }
+                    setControlsEnabled(true)
+                }
+            }
+        }
     }
 
     private fun classify(image: Bitmap) {
-        classifyButton.isEnabled = false
+        setControlsEnabled(false)
         resultsText.setText(R.string.running_status)
         inferenceExecutor.execute {
             val resultText = try {
@@ -90,10 +138,15 @@ class MainActivity : Activity() {
             runOnUiThread {
                 if (!isDestroyed) {
                     resultsText.text = resultText
-                    classifyButton.isEnabled = true
+                    setControlsEnabled(true)
                 }
             }
         }
+    }
+
+    private fun setControlsEnabled(enabled: Boolean) {
+        pickPhotoButton.isEnabled = enabled
+        classifyButton.isEnabled = enabled
     }
 
     override fun onDestroy() {
@@ -105,5 +158,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val TAG = "EdgeClassifier"
+        private const val SELECTED_URI = "selectedUri"
     }
 }

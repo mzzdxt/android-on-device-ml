@@ -15,6 +15,7 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        testInstrumentationRunner = "dev.edgelearning.classifier.PreprocessingProbe"
     }
 
     compileOptions {
@@ -43,5 +44,12 @@ tasks.named("preBuild") {
 }
 
 dependencies {
+    implementation("androidx.activity:activity:1.13.0")
+    implementation("androidx.exifinterface:exifinterface:1.4.2")
     implementation("com.google.ai.edge.litert:litert:2.3.0")
+    constraints {
+        implementation("androidx.fragment:fragment:1.6.2") {
+            because("LiteRT transitively includes a Fragment version that predates Activity Result APIs")
+        }
+    }
 }

@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name">离线图像分类</string>
     <string name="sample_image_description">一只黄色拉布拉多犬</string>
+    <string name="selected_photo_description">已选照片</string>
+    <string name="pick_photo">选择照片</string>
+    <string name="loading_photo">正在读取照片…</string>
+    <string name="photo_load_failed">无法读取这张照片，请重新选择。</string>
     <string name="run_classification">运行分类</string>
     <string name="initial_status">点击运行分类，查看得分最高的三个类别。</string>
     <string name="running_status">正在运行 CPU 推理…</string>

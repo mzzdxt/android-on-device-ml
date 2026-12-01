@@ -6,4 +6,6 @@ EfficientNet‑Lite0 的模型文件包含 TFLite 图和元数据。核对模型
 
 Pixel 2 模拟器运行 Android 14（x86_64）。飞行模式下连续分类两次，Top‑3 的类别顺序和 Logcat 原始分数一致。第一项为 `Labrador retriever`，索引 208，分数 0.43051738。[实验步骤和完整结果](../labs/01-first-inference/README.md)
 
-下一篇使用这张照片保留一份参考输入和输出，分别检查 RGB 顺序和归一化，定位预处理引起的偏差。
+## 2026-12-01 Python 和 Android 输入对照
+
+复用 Android 缩放后的 RGB 字节后，Kotlin 和 NumPy 得到的 Float32 输入完全相同。Android 的 LiteRT 与 Python 的 TensorFlow Lite Interpreter 在 CPU 上运行同一模型，1000 个输出的最大绝对差约为 `4.17e-7`。只把归一化改成除以 255 时，前 3 的索引都没变。以后换模型时，回归对照应保留固定图片和完整分数向量。[实验 02 和实测数据](../labs/02-preprocessing-parity/README.md)
