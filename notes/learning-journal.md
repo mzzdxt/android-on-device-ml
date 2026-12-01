@@ -9,3 +9,7 @@ Pixel 2 模拟器运行 Android 14（x86_64）。飞行模式下连续分类两�
 ## 2026-12-01 Python 和 Android 输入对照
 
 复用 Android 缩放后的 RGB 字节后，Kotlin 和 NumPy 得到的 Float32 输入完全相同。Android 的 LiteRT 与 Python 的 TensorFlow Lite Interpreter 在 CPU 上运行同一模型，1000 个输出的最大绝对差约为 `4.17e-7`。只把归一化改成除以 255 时，前 3 的索引都没变。以后换模型时，回归对照应保留固定图片和完整分数向量。[实验 02 和实测数据](../labs/02-preprocessing-parity/README.md)
+
+## 三类花卉模型的训练和部署
+
+冻结 MobileNetV2 骨干后训练 3,843 个分类层参数。第 8 轮训练样本全对，验证集为 55/60，Keras 和 LiteRT 在独立测试集上同为 67/75。Android 14 模拟器的三个固定测试样本通过数值对照。后续跨平台实验沿用同一个训练产物和同一批固定输入。[实验 03 和实测数据](../labs/03-train-three-classes/README.md)

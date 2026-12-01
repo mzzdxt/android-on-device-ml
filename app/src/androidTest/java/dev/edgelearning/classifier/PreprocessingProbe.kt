@@ -9,8 +9,11 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 class PreprocessingProbe : Instrumentation() {
+    private var flowers = false
+
     override fun onCreate(arguments: Bundle?) {
         super.onCreate(arguments)
+        flowers = arguments?.getString("model") == "flowers"
         start()
     }
 
@@ -18,15 +21,27 @@ class PreprocessingProbe : Instrumentation() {
         val result = Bundle()
         val code = try {
             val assets = targetContext.assets
-            val rgb = assets.open("labrador.jpg").use { BitmapFactory.decodeStream(it) }.toModelRgb()
-            val input = rgb.normalizeModelInput()
-            val output = LiteRtClassifier(assets).scores(input)
-            val directory = File(targetContext.filesDir, "preprocessing-probe")
-            directory.mkdirs()
-            File(directory, "resize-rgb.bin").writeBytes(rgb)
-            File(directory, "input-f32le.bin").writeFloats(input)
-            File(directory, "output-f32le.bin").writeFloats(output)
-            result.putString("stream", "\nCaptured RGB pixels, input tensor, and output tensor.\n")
+            val message = if (flowers) {
+                val config = ClassifierModel.FLOWERS
+                val classifier = LiteRtClassifier(assets, config)
+                assets.open(config.labelsFile).bufferedReader().use { it.readLines() }.joinToString("\n") { label ->
+                    val image = assets.open("flowers-$label.png").use { BitmapFactory.decodeStream(it) }
+                    val predictions = classifier.classify(image)
+                    "$label: ${predictions.sortedBy { it.classIndex }.joinToString(",") { it.score.toString() }}"
+                }
+            } else {
+                val rgb = assets.open("labrador.jpg").use { BitmapFactory.decodeStream(it) }
+                    .toModelRgb(ClassifierModel.IMAGENET.imageSize)
+                val input = rgb.normalizeModelInput()
+                val output = LiteRtClassifier(assets).scores(input)
+                val directory = File(targetContext.filesDir, "preprocessing-probe")
+                directory.mkdirs()
+                File(directory, "resize-rgb.bin").writeBytes(rgb)
+                File(directory, "input-f32le.bin").writeFloats(input)
+                File(directory, "output-f32le.bin").writeFloats(output)
+                "Captured RGB pixels, input tensor, and output tensor."
+            }
+            result.putString("stream", "\n$message\n")
             Activity.RESULT_OK
         } catch (error: Exception) {
             result.putString("stream", "\n${error.stackTraceToString()}\n")

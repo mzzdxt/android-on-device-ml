@@ -6,17 +6,23 @@ import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 
-private const val MODEL_NAME = "efficientnet_lite0.tflite"
-internal const val IMAGE_SIZE = 224
 private const val CHANNEL_MEAN = 127.5f
 private const val CHANNEL_STD = 127.5f
 
 data class Prediction(val classIndex: Int, val label: String, val score: Float)
 
-class LiteRtClassifier(private val assets: AssetManager) {
+internal enum class ClassifierModel(val fileName: String, val labelsFile: String, val imageSize: Int) {
+    IMAGENET("efficientnet_lite0.tflite", "labels.txt", 224),
+    FLOWERS("flowers.tflite", "flowers-labels.txt", 96),
+}
+
+internal class LiteRtClassifier(
+    private val assets: AssetManager,
+    private val config: ClassifierModel = ClassifierModel.IMAGENET,
+) {
     fun classify(image: Bitmap): List<Prediction> {
-        val scores = scores(image.toModelRgb().normalizeModelInput())
-        val labels = assets.open("labels.txt").bufferedReader().use { it.readLines() }
+        val scores = scores(image.toModelRgb(config.imageSize).normalizeModelInput())
+        val labels = assets.open(config.labelsFile).bufferedReader().use { it.readLines() }
 
         check(scores.size == labels.size) { "类别分数和标签数量不一致。" }
         check(scores.all { it.isFinite() }) { "模型返回了无效分数。" }
@@ -28,11 +34,11 @@ class LiteRtClassifier(private val assets: AssetManager) {
     }
 
     internal fun scores(input: FloatArray): FloatArray {
-        require(input.size == IMAGE_SIZE * IMAGE_SIZE * 3)
+        require(input.size == config.imageSize * config.imageSize * 3)
         return Environment.create().use { environment ->
             CompiledModel.create(
                 assets,
-                MODEL_NAME,
+                config.fileName,
                 CompiledModel.Options(Accelerator.CPU),
                 environment,
             ).use { model ->
@@ -54,10 +60,10 @@ class LiteRtClassifier(private val assets: AssetManager) {
     }
 }
 
-internal fun Bitmap.toModelRgb(): ByteArray {
-    val resized = Bitmap.createScaledBitmap(this, IMAGE_SIZE, IMAGE_SIZE, true)
-    val pixels = IntArray(IMAGE_SIZE * IMAGE_SIZE)
-    resized.getPixels(pixels, 0, IMAGE_SIZE, 0, 0, IMAGE_SIZE, IMAGE_SIZE)
+internal fun Bitmap.toModelRgb(size: Int): ByteArray {
+    val resized = Bitmap.createScaledBitmap(this, size, size, true)
+    val pixels = IntArray(size * size)
+    resized.getPixels(pixels, 0, size, 0, 0, size, size)
     if (resized !== this) resized.recycle()
 
     val rgb = ByteArray(pixels.size * 3)

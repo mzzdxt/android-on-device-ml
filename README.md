@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 01 | [手机开着飞行模式，怎么认出这是一只拉布拉多？](articles/01-first-on-device-inference.md) | [用 LiteRT 跑第一次 CPU 推理](labs/01-first-inference/README.md) |
 | 02 | [把归一化写错后，模型反而更有把握了](articles/02-python-android-preprocessing.md) | [导出并比较两端的输入和输出](labs/02-preprocessing-parity/README.md) |
+| 03 | [训练集全对了，为什么我的花卉模型还是认错了八张？](articles/03-train-three-classes.md) | [训练三类花卉模型并部署到 Android](labs/03-train-three-classes/README.md) |
 
 [学习路线和后续选题](docs/roadmap.md) · [学习日志](notes/learning-journal.md)
 
